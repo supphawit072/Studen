@@ -1,0 +1,23 @@
+services:
+  db:
+    container_name: std
+    image: postgres:latest  # Corrected from `latests` to `latest`
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: studentapp1
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  adminer:
+    container_name: pgadminstudent1
+    image: adminer:latest 
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
